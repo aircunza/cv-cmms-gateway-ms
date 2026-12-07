@@ -957,3 +957,24 @@ Cookie: auth_token={{token}}
 GET {{baseUrl}}/custom-otbi-reports/base-cumplimiento-egp?filters=%5B%7B%22field%22%3A%22fechaConsulta%22%2C%22operator%22%3A%22gt%22%2C%22value%22%3A%222026-11-19T00%3A00%3A00Z%22%7D%5D&order=%5B%5B%22fecha%22%2C%22desc%22%5D%2C%5B%22resourceCode%22%2C%22asc%22%5D%5D&limit=10&offset=0
 Cookie: auth_token={{token}}
 
+
+######################## CUSTOM OTBI REPORTS (bbdd) ########################
+
+### Get bbdd (sin filtros, paginado)
+GET {{baseUrl}}/custom-otbi-reports/bbdd?limit=10&offset=0
+Cookie: auth_token={{token}}
+
+### Get bbdd (rango de fecha + maquina eq)
+GET {{baseUrl}}/custom-otbi-reports/bbdd?filters=%5B%7B%22field%22%3A%22fecha%22%2C%22operator%22%3A%22gt%22%2C%22value%22%3A%222026-09-30%22%7D%2C%7B%22field%22%3A%22fecha%22%2C%22operator%22%3A%22lt%22%2C%22value%22%3A%222026-11-01%22%7D%2C%7B%22field%22%3A%22maquina%22%2C%22operator%22%3A%22eq%22%2C%22value%22%3A%22MAQ-01%22%7D%5D&limit=50&offset=0
+Cookie: auth_token={{token}}
+
+### Get bbdd (material like + orden por fecha desc)
+GET {{baseUrl}}/custom-otbi-reports/bbdd?filters=%5B%7B%22field%22%3A%22material%22%2C%22operator%22%3A%22like%22%2C%22value%22%3A%22PP%22%7D%5D&order=%5B%5B%22fecha%22%2C%22desc%22%5D%5D&limit=10&offset=0
+Cookie: auth_token={{token}}
+
+
+### Get bbdd (fecha entre dos fechas + mq eq)
+# JSON de filtros (sin codificar):
+# [{"field": "fecha", "operator": "gt", "value": "2026-09-30"}, {"field": "fecha", "operator": "lt", "value": "2026-11-01"}, {"field": "mq", "operator": "eq", "value": "as75847"}]
+GET {{baseUrl}}/custom-otbi-reports/bbdd?filters=%5B%7B%22field%22%3A%22fecha%22%2C%22operator%22%3A%22gt%22%2C%22value%22%3A%222026-09-30%22%7D%2C%7B%22field%22%3A%22fecha%22%2C%22operator%22%3A%22lt%22%2C%22value%22%3A%222026-11-01%22%7D%2C%7B%22field%22%3A%22mq%22%2C%22operator%22%3A%22eq%22%2C%22value%22%3A%22as75847%22%7D%5D&limit=50&offset=0
+Cookie: auth_token={{token}}

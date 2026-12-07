@@ -1,6 +1,6 @@
 import { IsOptional } from 'class-validator';
 
-export class FindAllBaseCumplimientoEgpDto {
+export class FindAllCustomReportDto {
   @IsOptional()
   filters?: unknown;
 
