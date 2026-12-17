@@ -978,3 +978,16 @@ Cookie: auth_token={{token}}
 # [{"field": "fecha", "operator": "gt", "value": "2026-09-30"}, {"field": "fecha", "operator": "lt", "value": "2026-11-01"}, {"field": "mq", "operator": "eq", "value": "as75847"}]
 GET {{baseUrl}}/custom-otbi-reports/bbdd?filters=%5B%7B%22field%22%3A%22fecha%22%2C%22operator%22%3A%22gt%22%2C%22value%22%3A%222026-09-30%22%7D%2C%7B%22field%22%3A%22fecha%22%2C%22operator%22%3A%22lt%22%2C%22value%22%3A%222026-11-01%22%7D%2C%7B%22field%22%3A%22mq%22%2C%22operator%22%3A%22eq%22%2C%22value%22%3A%22as75847%22%7D%5D&limit=50&offset=0
 Cookie: auth_token={{token}}
+
+
+######################## CUSTOM OTBI REPORTS (base_perdidas_item_mfg_rpt) ########################
+
+### Get base perdidas item mfg rpt (sin filtros, paginado)
+GET {{baseUrl}}/custom-otbi-reports/base-perdidas-item-mfg-rpt?limit=10&offset=0
+Cookie: auth_token={{token}}
+
+### Get base perdidas item mfg rpt (organizationCode eq + fecha entre dos fechas + resourceCode eq)
+# JSON de filtros (sin codificar):
+# [{"field": "organizationCode", "operator": "eq", "value": "xxxxPR002"}, {"field": "fecha", "operator": "gt", "value": "2026-09-30"}, {"field": "fecha", "operator": "lt", "value": "2026-11-01"}, {"field": "resourceCode", "operator": "eq", "value": "as75847"}]
+GET {{baseUrl}}/custom-otbi-reports/base-perdidas-item-mfg-rpt?filters=%5B%7B%22field%22%3A%22organizationCode%22%2C%22operator%22%3A%22eq%22%2C%22value%22%3A%22xxxxPR002%22%7D%2C%7B%22field%22%3A%22fecha%22%2C%22operator%22%3A%22gt%22%2C%22value%22%3A%222026-09-30%22%7D%2C%7B%22field%22%3A%22fecha%22%2C%22operator%22%3A%22lt%22%2C%22value%22%3A%222026-11-01%22%7D%2C%7B%22field%22%3A%22resourceCode%22%2C%22operator%22%3A%22eq%22%2C%22value%22%3A%22as75847%22%7D%5D&limit=50&offset=0
+Cookie: auth_token={{token}}
